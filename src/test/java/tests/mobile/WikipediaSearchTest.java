@@ -90,6 +90,16 @@ public class WikipediaSearchTest {
     }
 
     @Test
+    public void scrollingArticleRevealsKeyFigures() {
+        String article = "Soviet parallel cinema";
+        wikipedia.search(article);
+        wikipedia.openResult(article);
+        assertEquals(wikipedia.articleHeading(article), article);
+        assertTrue(wikipedia.scrollToArticleHeading("Key figures"),
+                "Заголовок «Key figures» не появился в видимой области статьи после прокрутки");
+    }
+
+    @Test
     public void unknownQueryShowsNoResults() {
         wikipedia.search("qzxvjqmkwpbfxz");
         String message = wikipedia.noResultsMessage();
